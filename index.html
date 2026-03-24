@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Cliente</title>
+    <style>
+        :root { --primary: #2563eb; --bg: #f8fafc; --text: #1e293b; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: var(--text); padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        
+        h2 { border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 25px; color: var(--primary); }
+        h3 { font-size: 1.1rem; margin-top: 20px; color: #64748b; grid-column: span 2; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .full-width { grid-column: span 2; }
+
+        .field { display: flex; flex-direction: column; }
+        label { font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+        
+        input, select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+        input:focus { outline: none; border-color: var(--primary); ring: 2px solid #bfdbfe; }
+
+        .btn-group { margin-top: 30px; display: flex; gap: 10px; justify-content: flex-end; }
+        button { padding: 12px 25px; border-radius: 6px; cursor: pointer; font-weight: bold; border: none; transition: 0.3s; }
+        .btn-save { background-color: var(--primary); color: white; }
+        .btn-save:hover { background-color: #1d4ed8; }
+        .btn-cancel { background-color: #e2e8f0; color: #475569; }
+
+        @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .full-width, h3 { grid-column: span 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Novo Cadastro de Cliente</h2>
+    
+    <form action="#" method="POST">
+        <div class="form-grid">
+            <h3>Informações Básicas</h3>
+            <div class="field full-width">
+                <label for="nome">Nome Completo / Razão Social</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
+            <div class="field">
+                <label for="documento">CPF ou CNPJ</label>
+                <input type="text" id="documento" name="documento" placeholder="000.000.000-00">
+            </div>
+            <div class="field">
+                <label for="nascimento">Data de Nascimento</label>
+                <input type="date" id="nascimento" name="nascimento">
+            </div>
+
+            <h3>Contato</h3>
+            <div class="field">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="cliente@email.com" required>
+            </div>
+            <div class="field">
+                <label for="telefone">Telefone/WhatsApp</label>
+                <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+            </div>
+
+            <h3>Endereço</h3>
+            <div class="field">
+                <label for="cep">CEP</label>
+                <input type="text" id="cep" name="cep" placeholder="00000-000">
+            </div>
+            <div class="field">
+                <label for="cidade">Cidade</label>
+                <input type="text" id="cidade" name="cidade">
+            </div>
+            <div class="field full-width">
+                <label for="rua">Logradouro (Rua, Av.)</label>
+                <input type="text" id="rua" name="rua">
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button type="button" class="btn-cancel">Cancelar</button>
+            <button type="submit" class="btn-save">Salvar Cliente</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
